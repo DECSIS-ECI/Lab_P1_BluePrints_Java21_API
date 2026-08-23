@@ -1,15 +1,48 @@
 package edu.eci.arsw.blueprints.model;
 
+import jakarta.persistence.CollectionTable;
+import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.Id;
+import jakarta.persistence.IdClass;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OrderColumn;
+import jakarta.persistence.Table;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
+@Entity
+@Table(name = "blueprints")
+@IdClass(BlueprintId.class)
 public class Blueprint {
 
+    @Id
+    @Column(name = "author", nullable = false)
     private String author;
+
+    @Id
+    @Column(name = "name", nullable = false)
     private String name;
-    private final List<Point> points = new ArrayList<>();
+
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(
+            name = "blueprint_points",
+            joinColumns = {
+                    @JoinColumn(name = "blueprint_author", referencedColumnName = "author"),
+                    @JoinColumn(name = "blueprint_name", referencedColumnName = "name")
+            }
+    )
+    @OrderColumn(name = "point_order")
+    private List<Point> points = new ArrayList<>();
+
+    protected Blueprint() {
+        // Required by JPA.
+    }
 
     public Blueprint(String author, String name, List<Point> pts) {
         this.author = author;
