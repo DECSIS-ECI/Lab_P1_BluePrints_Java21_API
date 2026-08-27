@@ -3,7 +3,7 @@ spring:
     active: redundancy
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/blueprintsdb
+    url: jdbc:postgresql://localhost:5432/blueprintsdb
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
